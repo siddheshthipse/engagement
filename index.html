@@ -33,6 +33,38 @@
             overflow: hidden; /* prevent page scroll on mobile */
         }
 
+        /* Full-page loader */
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, #fef9f3 0%, #fdf6ed 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-spinner {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 3px solid rgba(139, 26, 26, 0.15);
+            border-top-color: #8b1a1a;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
         body {
             font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
             background: linear-gradient(180deg, 
@@ -843,6 +875,9 @@
     </style>
 </head>
 <body>
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner" aria-label="Loading"></div>
+    </div>
     <div class="texture-overlay"></div>
     
     <div class="invitation-container" id="invitation">
@@ -1007,7 +1042,46 @@
             if (typeof createBottomPetals === 'function') {
                 createBottomPetals();
             }
+
+            // Hide loader when all images are loaded
+            handlePageLoader();
         });
+
+        // Loader handling: wait for all images
+        function handlePageLoader() {
+            const loader = document.getElementById('pageLoader');
+            if (!loader) return;
+
+            const images = Array.from(document.images);
+            if (images.length === 0) {
+                hideLoader(loader);
+                return;
+            }
+
+            let loaded = 0;
+            const total = images.length;
+
+            const checkDone = () => {
+                loaded += 1;
+                if (loaded >= total) hideLoader(loader);
+            };
+
+            images.forEach(img => {
+                if (img.complete && img.naturalWidth !== 0) {
+                    checkDone();
+                } else {
+                    img.addEventListener('load', checkDone, { once: true });
+                    img.addEventListener('error', checkDone, { once: true });
+                }
+            });
+
+            // Fallback timeout
+            setTimeout(() => hideLoader(loader), 5000);
+        }
+
+        function hideLoader(loader) {
+            loader.classList.add('hidden');
+        }
 
         // Create floating petals
         function createPetals() {
