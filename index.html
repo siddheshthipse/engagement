@@ -918,6 +918,15 @@
         // Add to calendar instead of RSVP form
         function openCalendarEvent(event) {
             event.preventDefault();
+            const ua = navigator.userAgent || navigator.vendor || '';
+            const isAndroid = /android/i.test(ua);
+
+            if (isAndroid) {
+                const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Arun+%26+Sruthi+Engagement&dates=20260123T133000Z/20260123T150000Z&details=Engagement+Ceremony&location=SP+Grand+Palace%2C+Madipakkam%2C+Chennai';
+                window.open(gcalUrl, '_blank');
+                return;
+            }
+
             const start = '20260123T190000';
             const end = '20260123T210000';
             const ics = [
