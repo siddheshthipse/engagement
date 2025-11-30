@@ -51,7 +51,24 @@
             pointer-events: none;
         }
 
+        .loader-wrap {
+            position: relative;
+            width: 88px;
+            height: 88px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loader-svg {
+            width: 88px;
+            height: 88px;
+            display: block;
+            animation: pulse-logo 2.2s ease-in-out infinite;
+        }
+
         .loader-spinner {
+            position: absolute;
             width: 46px;
             height: 46px;
             border-radius: 50%;
@@ -63,6 +80,12 @@
         @keyframes spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse-logo {
+            0% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.08); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.85; }
         }
 
         body {
@@ -876,7 +899,10 @@
 </head>
 <body>
     <div class="page-loader" id="pageLoader">
-        <div class="loader-spinner" aria-label="Loading"></div>
+        <div class="loader-wrap" aria-label="Loading">
+            <img src="./loader.svg" alt="" class="loader-svg">
+            <div class="loader-spinner"></div>
+        </div>
     </div>
     <div class="texture-overlay"></div>
     
