@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arun & Sruthi - Engagement Ceremony</title>
     <link rel="icon" href="./favicon.ico">
+
+    <!-- Analytics -->
+     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRG8CMF2K9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-JRG8CMF2K9');
+    </script>
+
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -894,11 +904,12 @@
 
             <div class="decorative-frame animate-text">
                 <div class="buttons-container">
-                    <button class="btn" onclick="openCalendarEvent(event)">RSVP</button>
+                    <button class="btn" id="rsvpBtn" onclick="openCalendarEvent(event)">RSVP</button>
                     <a href="https://maps.app.goo.gl/qaotapi1YCXjsv7L9" 
                        target="_blank" 
                        rel="noopener noreferrer" 
-                       class="btn">Get Directions</a>
+                       class="btn"
+                       id="directionsBtn">Get Directions</a>
                 </div>
             </div>
         </div>
@@ -915,6 +926,15 @@
     </div>
 
     <script>
+        // Simple analytics wrapper (GA4 gtag support)
+        function sendAnalyticsEvent(name, params = {}) {
+            if (typeof gtag === 'function') {
+                gtag('event', name, params);
+            } else {
+                console.log('Analytics event (gtag not initialized):', name, params);
+            }
+        }
+
         // Add to calendar instead of RSVP form
         function openCalendarEvent(event) {
             event.preventDefault();
@@ -923,9 +943,12 @@
 
             if (isAndroid) {
                 const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Arun+%26+Sruthi+Engagement&dates=20260123T133000Z/20260123T150000Z&details=Engagement+Ceremony&location=SP+Grand+Palace%2C+Madipakkam%2C+Chennai';
+                sendAnalyticsEvent('rsvp_click', { method: 'google_calendar', platform: 'android' });
                 window.open(gcalUrl, '_blank');
                 return;
             }
+
+            sendAnalyticsEvent('rsvp_click', { method: 'ics_download', platform: isIOS() ? 'ios' : 'desktop' });
 
             const start = '20260123T190000';
             const end = '20260123T210000';
@@ -956,9 +979,23 @@
             setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
+        // Helper to detect iOS
+        function isIOS() {
+            const ua = navigator.userAgent || navigator.vendor || '';
+            return /iPad|iPhone|iPod/.test(ua);
+        }
+
         // Page load animation trigger
         document.addEventListener('DOMContentLoaded', function() {
             document.body.classList.add('page-loaded');
+            
+            // Track Get Directions clicks
+            const directionsBtn = document.getElementById('directionsBtn');
+            if (directionsBtn) {
+                directionsBtn.addEventListener('click', function() {
+                    sendAnalyticsEvent('get_directions_click', { method: 'maps_link' });
+                });
+            }
             
             // Create floating petals
             createPetals();
