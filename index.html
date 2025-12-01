@@ -980,7 +980,7 @@
 
             <div class="decorative-frame animate-text">
                 <div class="buttons-container">
-                    <button class="btn" id="rsvpBtn" onclick="openCalendarEvent(event)">RSVP</button>
+                    <button class="btn" id="rsvpBtn" onclick="openCalendarEvent(event)">Save the Date</button>
                     <a href="https://maps.app.goo.gl/qaotapi1YCXjsv7L9" 
                        target="_blank" 
                        rel="noopener noreferrer" 
@@ -1040,6 +1040,11 @@
                 'SUMMARY:Arun & Sruthi - Engagement Ceremony',
                 'LOCATION:SP Grand Palace, No.431 Ramalinga Nagar Main Road, Madipakkam, Chennai',
                 'DESCRIPTION:Join us to celebrate Arun & Sruthi\'s engagement.',
+                'BEGIN:VALARM',
+                'TRIGGER:-P1D',
+                'ACTION:DISPLAY',
+                'DESCRIPTION:Reminder',
+                'END:VALARM',
                 'END:VEVENT',
                 'END:VCALENDAR'
             ].join('\\r\\n');
