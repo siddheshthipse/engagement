@@ -33,6 +33,17 @@
             overflow: hidden; /* prevent page scroll on mobile */
         }
 
+        .enable-scroll,
+        .enable-scroll body {
+            overflow-y: auto;
+            height: auto;
+        }
+
+        .enable-scroll .invitation-container {
+            height: auto;
+            min-height: 100vh;
+        }
+
         /* Full-page loader */
         .page-loader {
             position: fixed;
@@ -601,6 +612,10 @@
             top: -15px;
         }
 
+        .android-nav-buttons .swing-wrapper {
+            top: -30px;
+        }
+
         .swing-image {
             position: relative;
             margin-top: -8px;
@@ -1046,9 +1061,74 @@
             return /iPad|iPhone|iPod/.test(ua);
         }
 
+        function isAndroid() {
+            const ua = navigator.userAgent || navigator.vendor || '';
+            return /android/i.test(ua);
+        }
+
+        const NAV_BUTTON_THRESHOLD = 90; // px difference that suggests the three-button nav bar is consuming space
+        let maxViewportHeight = 0;
+        let navResizeTimer = null;
+
+        function getViewportHeight() {
+            const vv = window.visualViewport;
+            return Math.round((vv && vv.height) ? vv.height : window.innerHeight || 0);
+        }
+
+        function updateAndroidNavButtonClass() {
+            if (!isAndroid()) {
+                document.body.classList.remove('android-nav-buttons');
+                return;
+            }
+
+            maxViewportHeight = Math.max(maxViewportHeight, getViewportHeight());
+            const screenHeight = Math.max(window.screen?.availHeight || 0, window.screen?.height || 0);
+            const heightDiff = screenHeight && maxViewportHeight ? screenHeight - maxViewportHeight : 0;
+            const hasNavButtons = heightDiff > NAV_BUTTON_THRESHOLD;
+            document.body.classList.toggle('android-nav-buttons', hasNavButtons);
+        }
+
+        function initAndroidNavButtonAdjustments() {
+            maxViewportHeight = getViewportHeight();
+
+            const debouncedUpdate = () => {
+                clearTimeout(navResizeTimer);
+                navResizeTimer = setTimeout(updateAndroidNavButtonClass, 80);
+            };
+
+            debouncedUpdate();
+            window.addEventListener('resize', debouncedUpdate);
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', debouncedUpdate);
+            }
+
+            // Sample again after the URL bar collapses to avoid false positives.
+            setTimeout(updateAndroidNavButtonClass, 500);
+            setTimeout(updateAndroidNavButtonClass, 1500);
+        }
+
+        function shouldEnableSmallScreenScroll() {
+            const dpr = window.devicePixelRatio || 1;
+            const screenWidth = Math.min(window.screen?.width || 0, window.innerWidth || 0);
+            const screenHeight = Math.max(window.screen?.height || 0, window.innerHeight || 0);
+
+            // iPhone SE (1st gen) ~374x667 dpr 2, Moto G4 ~360x640 dpr 2
+            const smallWidth = screenWidth <= 374;
+            const smallHeight = screenHeight <= 667;
+            return dpr >= 2 && smallWidth && smallHeight;
+        }
+
+        function applySmallScreenScrollMode() {
+            const shouldEnable = shouldEnableSmallScreenScroll();
+            document.documentElement.classList.toggle('enable-scroll', shouldEnable);
+            document.body.classList.toggle('enable-scroll', shouldEnable);
+        }
+
         // Page load animation trigger
         document.addEventListener('DOMContentLoaded', function() {
             document.body.classList.add('page-loaded');
+            initAndroidNavButtonAdjustments();
+            applySmallScreenScrollMode();
             
             // Track Get Directions clicks
             const directionsBtn = document.getElementById('directionsBtn');
