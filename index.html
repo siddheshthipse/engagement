@@ -34,61 +34,6 @@
             min-height: 100vh;
         }
 
-        /* Full-page loader */
-        .page-loader {
-            position: fixed;
-            inset: 0;
-            background: linear-gradient(180deg, #fef9f3 0%, #fdf6ed 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-        }
-
-        .page-loader.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .loader-wrap {
-            position: relative;
-            width: 88px;
-            height: 88px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .loader-svg {
-            width: 44px;
-            height: 44px;
-            display: block;
-            animation: pulse-logo 2.2s ease-in-out infinite;
-        }
-
-        .loader-spinner {
-            position: absolute;
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 3px solid rgba(139, 26, 26, 0.15);
-            border-top-color: #8b1a1a;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes pulse-logo {
-            0% { transform: scale(1); opacity: 0.85; }
-            50% { transform: scale(1.08); opacity: 1; }
-            100% { transform: scale(1); opacity: 0.85; }
-        }
-
         body {
             font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
             background-color: #fdf3e8; /* Fallback color */
@@ -186,6 +131,16 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        /* Ganesh Invocation */
+        .ganesh-text {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 0.85rem;
+            color: #8b1a1a;
+            text-align: center;
+            margin-bottom: 20px;
+            animation-delay: 0s;
         }
 
         /* Invitation Text */
@@ -905,12 +860,6 @@
     </style>
 </head>
 <body>
-    <div class="page-loader" id="pageLoader">
-        <div class="loader-wrap" aria-label="Loading">
-            <img src="./loader.svg" alt="" class="loader-svg">
-            <div class="loader-spinner"></div>
-        </div>
-    </div>
     <div class="texture-overlay"></div>
     
     <div class="invitation-container" id="invitation">
@@ -941,6 +890,7 @@
 
         <!-- Main Content -->
         <div class="content">
+            <p class="ganesh-text animate-text">श्री गणेशाय नमः</p>
             <p class="invitation-intro animate-text">
                 Together with their families<br>
             </p>
@@ -952,7 +902,7 @@
             <div class="divider animate-text"></div>
 
             <div class="date-card animate-text">
-                <div class="date-left">Friday</div>
+                <div class="date-left">Saturday</div>
                 <div class="divider divider-vertical" aria-hidden="true"></div>
                 <div class="date-center">
                     <div class="month">March</div>
@@ -1132,45 +1082,7 @@
                 createBottomPetals();
             }
 
-            // Hide loader when all images are loaded
-            handlePageLoader();
         });
-
-        // Loader handling: wait for all images
-        function handlePageLoader() {
-            const loader = document.getElementById('pageLoader');
-            if (!loader) return;
-
-            const images = Array.from(document.images);
-            if (images.length === 0) {
-                hideLoader(loader);
-                return;
-            }
-
-            let loaded = 0;
-            const total = images.length;
-
-            const checkDone = () => {
-                loaded += 1;
-                if (loaded >= total) hideLoader(loader);
-            };
-
-            images.forEach(img => {
-                if (img.complete && img.naturalWidth !== 0) {
-                    checkDone();
-                } else {
-                    img.addEventListener('load', checkDone, { once: true });
-                    img.addEventListener('error', checkDone, { once: true });
-                }
-            });
-
-            // Fallback timeout
-            setTimeout(() => hideLoader(loader), 5000);
-        }
-
-        function hideLoader(loader) {
-            loader.classList.add('hidden');
-        }
 
         // Create floating petals
         function createPetals() {
