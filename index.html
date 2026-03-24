@@ -3,19 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arun & Sruthi - Engagement Ceremony</title>
-    <link rel="icon" href="./favicon.ico">
+    <title>Siddhesh & Shriya - Engagement Ceremony</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 
-    <!-- Analytics -->
-     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRG8CMF2K9"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-JRG8CMF2K9');
-    </script>
-
-    
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,7 +191,7 @@
         /* Invitation Text */
         .invitation-intro {
             font-family: 'Libre Baskerville', serif;
-            font-size: 1.15rem;
+            font-size: 0.95rem;
             font-weight: 400;
             font-style: normal;
             color: #5a4a3a;
@@ -212,7 +202,7 @@
 
         .couple-names {
             font-family: 'Berkshire Swash', cursive;
-            font-size: 3.2rem;
+            font-size: 2.2rem;
             color: #8b1a1a;
             margin: 6px 0 6px;
             letter-spacing: 1px;
@@ -769,11 +759,11 @@
             }
 
             .couple-names {
-                font-size: 2.6rem;
+                font-size: 1.8rem;
             }
 
             .invitation-intro {
-                font-size: 1.05rem;
+                font-size: 0.9rem;
             }
 
             .date-time {
@@ -823,7 +813,7 @@
 
         @media (max-width: 380px) {
             .couple-names {
-                font-size: 2.2rem;
+                font-size: 1.5rem;
             }
 
             .bottom-section {
@@ -955,7 +945,7 @@
                 Together with their families<br>
             </p>
 
-            <h1 class="couple-names animate-text">Arun & Sruthi</h1>
+            <h1 class="couple-names animate-text">Siddhesh & Shriya</h1>
             <p class="invitation-intro animate-text">
                 Invite you to celebrate their<br>engagement
             </p>
@@ -965,25 +955,24 @@
                 <div class="date-left">Friday</div>
                 <div class="divider divider-vertical" aria-hidden="true"></div>
                 <div class="date-center">
-                    <div class="month">January</div>
-                    <div class="day">23</div>
+                    <div class="month">March</div>
+                    <div class="day">28</div>
                     <div class="year">2026</div>
                 </div>
                 <div class="divider divider-vertical" aria-hidden="true"></div>
-                <div class="date-right">At 7.00 pm</div>
+                <div class="date-right">At 10.00 am</div>
             </div>
 
-            <h2 class="venue-name animate-text">SP Grand Palace</h2>
-            
+            <h2 class="venue-name animate-text">Hotel Venus International</h2>
+
             <p class="venue-address animate-text">
-                No.431, Ramalinga Nagar Main Road,<br>
-                Madipakkam, Chennai
+                Akola, Maharashtra
             </p>
 
             <div class="decorative-frame animate-text">
                 <div class="buttons-container">
                     <button class="btn" id="rsvpBtn" onclick="openCalendarEvent(event)">Save the Date</button>
-                    <a href="https://maps.app.goo.gl/qaotapi1YCXjsv7L9" 
+                    <a href="https://maps.app.goo.gl/1g8SSU1WBLwGQ2nXA" 
                        target="_blank" 
                        rel="noopener noreferrer" 
                        class="btn"
@@ -1004,15 +993,6 @@
     </div>
 
     <script>
-        // Simple analytics wrapper (GA4 gtag support)
-        function sendAnalyticsEvent(name, params = {}) {
-            if (typeof gtag === 'function') {
-                gtag('event', name, params);
-            } else {
-                console.log('Analytics event (gtag not initialized):', name, params);
-            }
-        }
-
         // Add to calendar instead of RSVP form
         function openCalendarEvent(event) {
             event.preventDefault();
@@ -1020,28 +1000,25 @@
             const isAndroid = /android/i.test(ua);
 
             if (isAndroid) {
-                const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Arun+%26+Sruthi+Engagement&dates=20260123T133000Z/20260123T150000Z&details=Engagement+Ceremony&location=SP+Grand+Palace%2C+Madipakkam%2C+Chennai';
-                sendAnalyticsEvent('rsvp_click', { method: 'google_calendar', platform: 'android' });
+                const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Siddhesh+%26+Shriya+Engagement&dates=20260328T043000Z/20260328T063000Z&details=Engagement+Ceremony&location=Hotel+Venus+International%2C+Akola%2C+Maharashtra';
                 window.open(gcalUrl, '_blank');
                 return;
             }
 
-            sendAnalyticsEvent('rsvp_click', { method: 'ics_download', platform: isIOS() ? 'ios' : 'desktop' });
-
-            const start = '20260123T190000';
-            const end = '20260123T210000';
+            const start = '20260328T100000';
+            const end = '20260328T120000';
             const ics = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
-                'PRODID:-//ArunSruthi//Engagement//EN',
+                'PRODID:-//SiddheshShriya//Engagement//EN',
                 'CALSCALE:GREGORIAN',
                 'BEGIN:VEVENT',
                 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
                 'DTSTART:' + start,
                 'DTEND:' + end,
-                'SUMMARY:Arun & Sruthi - Engagement Ceremony',
-                'LOCATION:SP Grand Palace, No.431 Ramalinga Nagar Main Road, Madipakkam, Chennai',
-                'DESCRIPTION:Join us to celebrate Arun & Sruthi\'s engagement.',
+                'SUMMARY:Siddhesh & Shriya - Engagement Ceremony',
+                'LOCATION:Hotel Venus International, Akola, Maharashtra',
+                'DESCRIPTION:Join us to celebrate Siddhesh & Shriya\'s engagement.',
                 'BEGIN:VALARM',
                 'TRIGGER:-P1D',
                 'ACTION:DISPLAY',
@@ -1055,7 +1032,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = 'Arun-Sruthi-Engagement.ics';
+            link.download = 'Siddhesh-Shriya-Engagement.ics';
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -1141,7 +1118,6 @@
             const directionsBtn = document.getElementById('directionsBtn');
             if (directionsBtn) {
                 directionsBtn.addEventListener('click', function() {
-                    sendAnalyticsEvent('get_directions_click', { method: 'maps_link' });
                 });
             }
             
